@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, Drill, PackageCheck, Wrench } from "lucide-react";
 import { ContactModalTrigger } from "./ContactModalTrigger";
+import { withBasePath } from "@/lib/site-paths";
 
 const SUPPORT_SERVICES = [
   "Hardened core barrels",
@@ -33,7 +34,7 @@ export function SupportSparesSection() {
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <figure className="reveal group relative min-h-[340px] overflow-hidden border border-white/15 bg-[#111923] sm:min-h-[470px]">
             <Image
-              src="/images/download%20(1).png"
+              src={withBasePath("/images/download%20(1).png")}
               alt="Illuminated digital model of a high-rise neighborhood"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"

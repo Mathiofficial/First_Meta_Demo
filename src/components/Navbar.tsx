@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProjectsDropdown } from "./ProjectsDropdown";
 import { ContactModalTrigger } from "./ContactModalTrigger";
+import { withBasePath } from "@/lib/site-paths";
 import "./Navbar.css";
 
 const PROJECT_CATEGORIES = [
@@ -14,9 +15,13 @@ const PROJECT_CATEGORIES = [
 export default function Navbar() {
   return (
     <header className="fm-navbar">
-      <a href="/#home" className="fm-navbar-brand" aria-label="Firstmeta home">
+      <a
+        href={withBasePath("/#home")}
+        className="fm-navbar-brand"
+        aria-label="Firstmeta home"
+      >
         <Image
-          src="/media/firstmeta-logo.jpg"
+          src={withBasePath("/media/firstmeta-logo.jpg")}
           alt=""
           width={38}
           height={38}
@@ -26,10 +31,10 @@ export default function Navbar() {
       </a>
 
       <nav className="fm-navbar-links">
-        <a href="/#home">Home</a>
-        <a href="/#about">About</a>
-        <a href="/#services">Services</a>
-        <a href="/#software">Software</a>
+        <a href={withBasePath("/#home")}>Home</a>
+        <a href={withBasePath("/#about")}>About</a>
+        <a href={withBasePath("/#services")}>Services</a>
+        <a href={withBasePath("/#software")}>Software</a>
         <ProjectsDropdown categories={PROJECT_CATEGORIES} />
         <ContactModalTrigger className="fm-projects-trigger">
           Contact
@@ -39,10 +44,10 @@ export default function Navbar() {
       <details className="fm-mobile-menu">
         <summary>Menu</summary>
         <div className="fm-mobile-menu-panel">
-          <a href="/#home">Home</a>
-          <a href="/#about">About</a>
-          <a href="/#services">Services</a>
-          <a href="/#software">Software</a>
+          <a href={withBasePath("/#home")}>Home</a>
+          <a href={withBasePath("/#about")}>About</a>
+          <a href={withBasePath("/#services")}>Services</a>
+          <a href={withBasePath("/#software")}>Software</a>
           <p>Projects</p>
           {PROJECT_CATEGORIES.map((category) => (
             <Link key={category.href} href={category.href}>

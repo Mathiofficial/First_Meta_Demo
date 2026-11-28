@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { withBasePath } from "@/lib/site-paths";
 
 const GRID = [
   {
@@ -47,7 +48,7 @@ export function CommunitySection() {
             ].join(" ")}
           >
             <Image
-              src={item.src}
+              src={withBasePath(item.src)}
               alt={item.alt}
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"

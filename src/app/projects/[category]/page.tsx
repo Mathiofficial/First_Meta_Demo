@@ -16,6 +16,7 @@ import { ResidentialSpecifications } from "../../../components/ResidentialSpecif
 import { CommercialPortfolio } from "../../../components/CommercialPortfolio";
 import { ProjectShareButton } from "../../../components/ProjectShareButton";
 import { RenovationShowcase } from "../../../components/RenovationShowcase";
+import { withBasePath } from "@/lib/site-paths";
 
 const PROJECT_CATEGORIES = {
   residential: {
@@ -97,7 +98,7 @@ export default async function ProjectCategoryPage({
         }`}
       >
         <Image
-          src={project.image}
+          src={withBasePath(project.image)}
           alt={project.imageAlt}
           fill
           priority
@@ -232,7 +233,7 @@ export default async function ProjectCategoryPage({
 }
 
 function ResidentialProjectPage() {
-  const brochurePath = "/media/west-cit-nagar-residences.pdf";
+  const brochurePath = withBasePath("/media/west-cit-nagar-residences.pdf");
 
   const facts = [
     { label: "Status", value: "Pre-Launch" },
@@ -342,7 +343,7 @@ function ResidentialProjectPage() {
 
           <figure className="relative aspect-[4/4.2] min-h-[360px] overflow-hidden rounded-[24px] bg-[#dfe5e3] shadow-[0_24px_70px_rgba(15,23,42,0.16)]">
             <Image
-              src="/media/cit-elevation.jpg"
+              src={withBasePath("/media/cit-elevation.jpg")}
               alt="Architectural elevation rendering of West CIT Nagar Residences"
               fill
               sizes="(max-width: 1024px) 100vw, 46vw"

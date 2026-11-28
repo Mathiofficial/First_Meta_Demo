@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, Building2 } from "lucide-react";
 import { ContactModalTrigger } from "./ContactModalTrigger";
+import { withBasePath } from "@/lib/site-paths";
 
 const SERVICES = [
   "High-rise construction",
@@ -67,7 +68,7 @@ export function ConstructionSection() {
 
           <div className="reveal relative min-h-[330px] overflow-hidden border border-white/15 bg-[#111b19] sm:min-h-[440px]">
             <Image
-              src="/images/download%20(3).png"
+              src={withBasePath("/images/download%20(3).png")}
               alt="Illuminated high-rise buildings in a developing city"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"

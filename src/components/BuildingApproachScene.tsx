@@ -6,6 +6,7 @@ import {
   init,
   type ScrollJourneyController,
 } from "./ScrollJourney";
+import { withBasePath } from "@/lib/site-paths";
 
 interface BuildingApproachSceneProps {
   progress: number;
@@ -113,7 +114,7 @@ export function BuildingApproachScene({
         <>
           <div className="pointer-events-none fixed left-4 top-4 z-10">
             <Image
-              src="/media/firstmeta-logo.jpg"
+              src={withBasePath("/media/firstmeta-logo.jpg")}
               alt="Firstmeta logo"
               width={44}
               height={44}

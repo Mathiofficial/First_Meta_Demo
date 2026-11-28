@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { withBasePath } from "@/lib/site-paths";
 
 type ViewMode = "before" | "after";
 
@@ -27,7 +28,7 @@ export function RenovationImageComparison({
     <div>
       <figure className="relative aspect-[1.22] overflow-hidden rounded-[16px] bg-[#e6e9e8]">
         <Image
-          src={view.image}
+          src={withBasePath(view.image)}
           alt={view.alt}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"

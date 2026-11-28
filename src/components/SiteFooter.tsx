@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { withBasePath } from "@/lib/site-paths";
 
 const QUICK_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About Us", href: "#about" },
-  { label: "Our Services", href: "#services" },
-  { label: "Software", href: "#software" },
+  { label: "Home", href: "/#home" },
+  { label: "About Us", href: "/#about" },
+  { label: "Our Services", href: "/#services" },
+  { label: "Software", href: "/#software" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -25,11 +26,11 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1600px] gap-10 px-[clamp(24px,6vw,96px)] py-14 md:grid-cols-2 md:gap-12 lg:grid-cols-[1.35fr_0.7fr_1.2fr_1fr] lg:py-16">
         <div>
           <Link
-            href="#home"
+            href="/#home"
             className="inline-flex max-w-[360px] items-center gap-4 font-semibold uppercase leading-[1.4] tracking-[0.12em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <Image
-              src="/media/firstmeta-logo.jpg"
+              src={withBasePath("/media/firstmeta-logo.jpg")}
               alt=""
               width={64}
               height={64}

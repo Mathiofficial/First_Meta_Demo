@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ContactModalTrigger } from "./ContactModalTrigger";
+import { withBasePath } from "@/lib/site-paths";
 
 const INFRASTRUCTURE_FEATURES = [
   "Modern high-speed intelligent passenger elevators",
@@ -63,7 +64,7 @@ export function CommercialPortfolio() {
         <article className="rounded-2xl bg-white p-5 shadow-[0_12px_36px_rgba(16,24,40,0.045)] sm:p-6">
           <figure className="relative aspect-[1.75] overflow-hidden rounded-lg bg-[#dfe5e8]">
             <Image
-              src="/media/commercial.png"
+              src={withBasePath("/media/commercial.png")}
               alt="Illuminated commercial office tower at night"
               fill
               sizes="(max-width: 768px) 100vw, 55vw"

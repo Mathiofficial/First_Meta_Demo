@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { withBasePath } from "@/lib/site-paths";
 
 const BUILD_STAGES = [
   { label: "Plan", end: 0.12 },
@@ -202,7 +203,7 @@ export function ResidentialFloorPlans() {
                   key={selectedPlanId}
                   ref={viewerRef}
                   title={`${selectedPlan.flatLabel} ${selectedPlan.configuration} 3D floor plan scroll experience`}
-                  src={selectedPlan.viewerPath}
+                  src={withBasePath(selectedPlan.viewerPath)}
                   className="block h-full w-full border-0"
                   loading="eager"
                   onLoad={syncProgress}

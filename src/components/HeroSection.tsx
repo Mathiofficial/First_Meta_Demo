@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { HeroUploadCard } from "./HeroUploadCard";
+import { withBasePath } from "@/lib/site-paths";
 
 export function HeroSection() {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -41,7 +42,9 @@ export function HeroSection() {
       // Sphere
       const geo = new THREE.SphereGeometry(50, 96, 48);
       geo.scale(-1, 1, 1);
-      const tex = new THREE.TextureLoader().load("/media/hero-360.jpg");
+      const tex = new THREE.TextureLoader().load(
+        withBasePath("/media/hero-360.jpg"),
+      );
       tex.colorSpace = THREE.SRGBColorSpace;
       const mat = new THREE.MeshBasicMaterial({ map: tex });
       scene.add(new THREE.Mesh(geo, mat));

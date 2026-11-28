@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBasePath } from "@/lib/site-paths";
 
 const GALLERY_ITEMS = [
   {
@@ -55,7 +56,7 @@ export function ResidentialGallery() {
             <article key={item.title}>
               <div className="relative aspect-[1.54] overflow-hidden rounded-[20px] bg-[#ece9e2]">
                 <Image
-                  src={item.image}
+                  src={withBasePath(item.image)}
                   alt={item.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

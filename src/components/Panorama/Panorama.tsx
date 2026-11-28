@@ -3,6 +3,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { withBasePath } from "@/lib/site-paths";
 import "./Panorama.css";
 
 export default function Panorama() {
@@ -67,9 +68,10 @@ export default function Panorama() {
 
     // Load the panorama image from the public folder.
     const textureLoader = new THREE.TextureLoader();
+    const panoramaPath = withBasePath("/media/interior-360.jpg");
 
     textureLoader.load(
-      "/media/interior-360.jpg",
+      panoramaPath,
       
       (texture) => {
         if (isDisposed) {
@@ -93,7 +95,7 @@ export default function Panorama() {
         const reason =
           error instanceof Error ? error.message : "resource load failed";
         console.error(
-          `Panorama failed to load from /media/interior-360.jpg: ${reason}`,
+          `Panorama failed to load from ${panoramaPath}: ${reason}`,
           error
         );
       }
