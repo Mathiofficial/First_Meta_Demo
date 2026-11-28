@@ -1,0 +1,11 @@
+.company-pillars {
+  padding: 72px 24px 88px;
+  background: #fff;
+  color: #111827;
+}
+
+@media (max-width: 640px) {
+  .company-pillars {
+    padding: 48px 16px 72px;
+  }
+}
