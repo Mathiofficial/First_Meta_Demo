@@ -32,6 +32,8 @@ jobs:
 
       - name: Build static export
         run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /First_Meta_Demo
 
       - name: Verify export entry point
         run: test -f out/index.html
