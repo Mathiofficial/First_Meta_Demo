@@ -34,7 +34,7 @@ export function SupportSparesSection() {
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <figure className="reveal group relative min-h-[340px] overflow-hidden border border-white/15 bg-[#111923] sm:min-h-[470px]">
             <Image
-              src={withBasePath("/images/download%20(1).png")}
+              src={withBasePath("/images/download-1.webp")}
               alt="Illuminated digital model of a high-rise neighborhood"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"

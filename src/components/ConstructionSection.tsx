@@ -68,7 +68,7 @@ export function ConstructionSection() {
 
           <div className="reveal relative min-h-[330px] overflow-hidden border border-white/15 bg-[#111b19] sm:min-h-[440px]">
             <Image
-              src={withBasePath("/images/download%20(3).png")}
+              src={withBasePath("/images/download-3.webp")}
               alt="Illuminated high-rise buildings in a developing city"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"

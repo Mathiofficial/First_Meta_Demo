@@ -46,15 +46,15 @@ export function ResidentialInvestment() {
           </p>
         </header>
 
-        <div className="mt-10 grid items-start gap-6 lg:mt-14 lg:grid-cols-[1.45fr_1fr]">
-          <article className="rounded-[22px] border border-[#e1e8ed] bg-[#f8f7f4] p-5 sm:p-7 lg:p-8">
+        <div className="mt-10 grid w-full min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-6 lg:mt-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+          <article className="min-w-0 rounded-[22px] border border-[#e1e8ed] bg-[#f8f7f4] p-5 sm:p-7 lg:p-8">
             <h3 className="font-serif text-2xl font-semibold tracking-[-0.03em]">
               Cost Breakdown
             </h3>
 
             <div
               aria-label="Apartment cost breakdown"
-              className="mt-6 overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b382d]"
+              className="mt-6 min-w-0 max-w-full overflow-x-auto overscroll-x-contain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b382d]"
               role="region"
               tabIndex={0}
             >
@@ -120,7 +120,7 @@ export function ResidentialInvestment() {
             </p>
           </article>
 
-          <aside className="rounded-[22px] border border-[#d3e6e0] bg-[#e6f4f0] p-6 sm:p-8">
+          <aside className="min-w-0 rounded-[22px] border border-[#d3e6e0] bg-[#e6f4f0] p-6 sm:p-8">
             <p className="inline-flex rounded-full bg-[#073629] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
               Premium inclusions
             </p>

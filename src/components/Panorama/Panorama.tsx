@@ -20,6 +20,10 @@ export default function Panorama() {
 
     const scene = new THREE.Scene();
 
+    const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
+    const pixelRatio = () =>
+      Math.min(window.devicePixelRatio || 1, isMobile() ? 1.25 : 2);
+
     const camera = new THREE.PerspectiveCamera(
       75,
       width / height,
@@ -28,12 +32,12 @@ export default function Panorama() {
     );
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !isMobile(),
       alpha: false,
     });
 
+    renderer.setPixelRatio(pixelRatio());
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
     const canvas = renderer.domElement;
@@ -45,6 +49,7 @@ export default function Panorama() {
 
     let panoramaTexture: THREE.Texture | null = null;
     let animationId = 0;
+    let isVisible = false;
     let isDragging = false;
     let isDisposed = false;
 
@@ -54,7 +59,7 @@ export default function Panorama() {
     let previousY = 0;
 
     const dragSensitivity = 0.003;
-    const autoRotateSpeed = 0.0005;
+    const getAutoRotateSpeed = () => (isMobile() ? 0.0015 : 0.0005);
 
     const updateCamera = () => {
       const x = 500 * Math.sin(yaw) * Math.cos(pitch);
@@ -66,9 +71,35 @@ export default function Panorama() {
 
     updateCamera();
 
+    const clock = new THREE.Clock();
+
+    const animate = () => {
+      if (!isVisible || document.hidden || !panoramaMesh) {
+        animationId = 0;
+        return;
+      }
+
+      animationId = requestAnimationFrame(animate);
+      const delta = clock.getDelta();
+
+      if (!isDragging) {
+        yaw += getAutoRotateSpeed() * delta * 60;
+        updateCamera();
+      }
+
+      renderer.render(scene, camera);
+    };
+
+    const startAnimation = () => {
+      if (!animationId && isVisible && !document.hidden && panoramaMesh) {
+        clock.start();
+        animationId = requestAnimationFrame(animate);
+      }
+    };
+
     // Load the panorama image from the public folder.
     const textureLoader = new THREE.TextureLoader();
-    const panoramaPath = withBasePath("/media/interior-360.jpg");
+    const panoramaPath = withBasePath("/media/interior-360.webp");
 
     textureLoader.load(
       panoramaPath,
@@ -80,7 +111,6 @@ export default function Panorama() {
         }
 
         panoramaTexture = texture;
-
         const geometry = new THREE.SphereGeometry(500, 60, 40);
         const material = new THREE.MeshBasicMaterial({
           map: texture,
@@ -89,6 +119,7 @@ export default function Panorama() {
 
         panoramaMesh = new THREE.Mesh(geometry, material);
         scene.add(panoramaMesh);
+        startAnimation();
       },
       undefined,
       (error: unknown) => {
@@ -151,22 +182,27 @@ export default function Panorama() {
     canvas.addEventListener("pointercancel", handlePointerUp);
     canvas.addEventListener("lostpointercapture", handlePointerUp);
 
-    const clock = new THREE.Clock();
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
 
-    const animate = () => {
-      animationId = requestAnimationFrame(animate);
-
-      const delta = clock.getDelta();
-
-      if (!isDragging) {
-        yaw += autoRotateSpeed * delta * 60;
-        updateCamera();
+      if (isVisible) {
+        startAnimation();
+      } else if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = 0;
       }
+    });
+    visibilityObserver.observe(container);
 
-      renderer.render(scene, camera);
+    const handleVisibilityChange = () => {
+      if (document.hidden && animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = 0;
+      } else {
+        startAnimation();
+      }
     };
-
-    animate();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     const handleResize = () => {
       const newWidth = container.clientWidth;
@@ -177,8 +213,8 @@ export default function Panorama() {
       camera.aspect = newWidth / newHeight;
       camera.updateProjectionMatrix();
 
+      renderer.setPixelRatio(pixelRatio());
       renderer.setSize(newWidth, newHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     };
 
     window.addEventListener("resize", handleResize);
@@ -187,7 +223,9 @@ export default function Panorama() {
       isDisposed = true;
 
       cancelAnimationFrame(animationId);
+      visibilityObserver.disconnect();
       window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
 
       canvas.removeEventListener("pointerdown", handlePointerDown);
       canvas.removeEventListener("pointermove", handlePointerMove);

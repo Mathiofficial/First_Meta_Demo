@@ -56,7 +56,7 @@ export function PrecisionDrillingSection() {
 
           <figure className="reveal relative min-h-[320px] overflow-hidden border border-[#1f2b40]/15 bg-[#111b19] sm:min-h-[430px]">
             <Image
-              src={withBasePath("/images/download%20(2).png")}
+              src={withBasePath("/images/download-2.webp")}
               alt="Illuminated architectural model of an urban development"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"

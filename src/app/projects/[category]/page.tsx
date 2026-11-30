@@ -33,7 +33,7 @@ const PROJECT_CATEGORIES = {
     title: "Commercial Landmarks",
     description:
       "Premium corporate workspaces, high-end IT parks, and logistics infrastructure engineered to enable growth and long-term corporate durability.",
-    image: "/images/download%20(3).png",
+    image: "/images/download-3.webp",
     imageAlt: "Illuminated digital architectural model of a commercial building",
     focus: ["Commercial spaces", "Infrastructure", "Community development"],
   },
