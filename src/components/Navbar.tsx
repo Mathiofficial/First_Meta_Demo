@@ -1,8 +1,8 @@
 
 import Image from "next/image";
-import Link from "next/link";
 import { ProjectsDropdown } from "./ProjectsDropdown";
 import { ContactModalTrigger } from "./ContactModalTrigger";
+import { MobileMenu } from "./MobileMenu";
 import { withBasePath } from "@/lib/site-paths";
 import "./Navbar.css";
 
@@ -41,24 +41,7 @@ export default function Navbar() {
         </ContactModalTrigger>
       </nav>
 
-      <details className="fm-mobile-menu">
-        <summary>Menu</summary>
-        <div className="fm-mobile-menu-panel">
-          <a href={withBasePath("/#home")}>Home</a>
-          <a href={withBasePath("/#about")}>About</a>
-          <a href={withBasePath("/#services")}>Services</a>
-          <a href={withBasePath("/#software")}>Software</a>
-          <p>Projects</p>
-          {PROJECT_CATEGORIES.map((category) => (
-            <Link key={category.href} href={category.href}>
-              {category.label}
-            </Link>
-          ))}
-          <ContactModalTrigger className="fm-mobile-menu-contact">
-            Contact
-          </ContactModalTrigger>
-        </div>
-      </details>
+      <MobileMenu categories={PROJECT_CATEGORIES} />
 
       <ContactModalTrigger className="fm-navbar-cta">
         Get a Quote

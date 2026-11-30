@@ -73,10 +73,10 @@ export function CompanyHighlights() {
           style={{ opacity: 1 - splitProgress }}
         />
 
-        <div className="pointer-events-none absolute inset-x-0 top-[11vh] z-10 mx-auto w-full max-w-[1110px] px-6">
-          <div className="grid gap-6 md:grid-cols-2">
+        <div className="pointer-events-none absolute inset-x-0 top-[7vh] z-10 mx-auto w-full max-w-[1110px] px-6 md:top-[11vh]">
+          <div className="grid gap-3 md:gap-6 md:grid-cols-2">
             <article
-              className="relative min-h-[245px] rounded-lg bg-[#e5f4e0] p-8 text-[#103f34] sm:min-h-[275px] sm:p-10"
+              className="relative min-h-[145px] rounded-lg bg-[#e5f4e0] p-5 text-[#103f34] md:min-h-[275px] md:p-10"
               style={{
                 transform: `translateX(${-splitProgress * 140}vw)`,
                 opacity: 1 - splitProgress,
@@ -89,22 +89,21 @@ export function CompanyHighlights() {
               </p>
               <House
                 aria-hidden="true"
-                className="absolute right-10 top-10"
+                className="absolute right-6 top-6 md:right-10 md:top-10"
                 size={24}
                 fill="currentColor"
                 strokeWidth={1.5}
               />
               <p
                 aria-label="1.263 plus"
-                className="absolute bottom-8 right-10 flex items-start font-medium leading-none"
-                style={{ fontSize: "clamp(68px, 8vw, 100px)" }}
+                className="absolute bottom-5 right-5 flex items-start font-medium leading-none text-[clamp(48px,13vw,68px)] md:bottom-8 md:right-10 md:text-[clamp(68px,8vw,100px)]"
               >
                 1.263<sup className="mt-1 text-[0.4em]">+</sup>
               </p>
             </article>
 
             <article
-              className="relative min-h-[245px] rounded-lg bg-[#104c3c] p-8 text-white sm:min-h-[275px] sm:p-10"
+              className="relative min-h-[145px] rounded-lg bg-[#104c3c] p-5 text-white md:min-h-[275px] md:p-10"
               style={{
                 transform: `translateX(${splitProgress * 140}vw)`,
                 opacity: 1 - splitProgress,
@@ -117,15 +116,14 @@ export function CompanyHighlights() {
               </p>
               <LockKeyhole
                 aria-hidden="true"
-                className="absolute right-10 top-10"
+                className="absolute right-6 top-6 md:right-10 md:top-10"
                 size={24}
                 fill="currentColor"
                 strokeWidth={1.5}
               />
               <p
                 aria-label="36 plus"
-                className="absolute bottom-8 right-10 flex items-start font-medium leading-none"
-                style={{ fontSize: "clamp(68px, 8vw, 100px)" }}
+                className="absolute bottom-5 right-5 flex items-start font-medium leading-none text-[clamp(48px,13vw,68px)] md:bottom-8 md:right-10 md:text-[clamp(68px,8vw,100px)]"
               >
                 36<sup className="mt-1 text-[0.4em]">+</sup>
               </p>

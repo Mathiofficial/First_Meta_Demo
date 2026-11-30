@@ -191,11 +191,11 @@ export function ResidentialFloorPlans() {
 
       <div
         ref={timelineRef}
-        className="relative h-[700svh]"
+        className="relative h-[360svh] lg:h-[700svh]"
         role="region"
         aria-label={`Scroll-driven ${selectedPlan.flatLabel} ${selectedPlan.configuration} 3D floor plan`}
       >
-        <div className="sticky top-0 h-svh min-h-[640px]">
+        <div className="sticky top-0 h-svh min-h-0 lg:min-h-[640px]">
           <div className="site-pad mx-auto h-full max-w-[1000px] py-3 sm:py-4">
             <div className="grid h-full min-h-0 grid-rows-[0.8fr_1.2fr] gap-3 rounded-[24px] border border-[#111827]/10 bg-white p-3 shadow-[0_24px_70px_rgba(15,23,42,0.1)] sm:gap-5 sm:p-5 lg:grid-cols-[1.15fr_0.85fr] lg:grid-rows-1 lg:gap-8 lg:rounded-[28px] lg:p-7">
               <div className="relative min-h-0 overflow-hidden rounded-[18px] bg-[#f7f7f4]">

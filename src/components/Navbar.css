@@ -219,3 +219,41 @@
     font-size: 12px;
   }
 }
+
+@media (max-width: 480px) {
+  .fm-navbar {
+    padding: 14px 4%;
+  }
+
+  .fm-navbar-brand {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .fm-navbar-brand-logo {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .fm-navbar-logo {
+    font-size: clamp(16px, 5vw, 19px);
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  .fm-mobile-menu {
+    margin-right: 8px;
+    margin-left: 8px;
+  }
+
+  .fm-mobile-menu summary {
+    font-size: 13px;
+  }
+
+  .fm-navbar-cta {
+    padding: 9px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}

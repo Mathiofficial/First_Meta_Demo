@@ -94,6 +94,18 @@ const cardVariants: Variants = {
       zIndex: 200,
     };
   },
+  mobile: (data: CardMotionData) => {
+    const isActive = data.index === data.activeIndex;
+
+    return {
+      x: 0,
+      y: 0,
+      rotate: 0,
+      scale: isActive ? 1 : 0.98,
+      opacity: isActive ? 1 : 0,
+      zIndex: isActive ? 200 : 0,
+    };
+  },
 };
 
 export function CardStack({
@@ -105,18 +117,27 @@ export function CardStack({
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
   const [isDesktop, setIsDesktop] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [deckHovered, setDeckHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
   const reduceMotion = Boolean(useReducedMotion());
   const cardButtons = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px)");
-    const updateDesktop = () => setIsDesktop(media.matches);
+    const desktopMedia = window.matchMedia("(min-width: 1024px)");
+    const mobileMedia = window.matchMedia("(max-width: 767px)");
+    const updateLayout = () => {
+      setIsDesktop(desktopMedia.matches);
+      setIsMobile(mobileMedia.matches);
+    };
 
-    updateDesktop();
-    media.addEventListener("change", updateDesktop);
-    return () => media.removeEventListener("change", updateDesktop);
+    updateLayout();
+    desktopMedia.addEventListener("change", updateLayout);
+    mobileMedia.addEventListener("change", updateLayout);
+    return () => {
+      desktopMedia.removeEventListener("change", updateLayout);
+      mobileMedia.removeEventListener("change", updateLayout);
+    };
   }, []);
 
   useEffect(() => {
@@ -166,7 +187,7 @@ export function CardStack({
       onMouseLeave={() => {
         setDeckHovered(false);
         setHoveredIndex(null);
-        if (!hasFocus) setActiveIndex(centerIndex);
+        if (isDesktop && !hasFocus) setActiveIndex(centerIndex);
       }}
       onFocusCapture={() => setHasFocus(true)}
       onBlurCapture={(event) => {
@@ -190,15 +211,17 @@ export function CardStack({
           const Icon = item.icon;
           const isActive = index === visualActiveIndex;
           const isHovered = isDesktop && hoveredIndex === index;
-          const motionState = isHovered
-            ? "hovered"
-            : expanded
-              ? "fanned"
-              : "stacked";
+          const motionState = isMobile
+            ? "mobile"
+            : isHovered
+              ? "hovered"
+              : expanded
+                ? "fanned"
+                : "stacked";
           const motionData: CardMotionData = {
             index,
             centerIndex,
-            activeIndex,
+            activeIndex: visualActiveIndex,
             hoveredIndex,
             reduceMotion,
           };
@@ -223,10 +246,12 @@ export function CardStack({
                   : isActive
                     ? 200
                     : 100 - Math.abs(index - visualActiveIndex),
+                pointerEvents: isMobile && !isActive ? "none" : undefined,
               }}
             >
               <motion.article
                 layout
+                aria-hidden={isMobile && !isActive}
                 custom={motionData}
                 variants={cardVariants}
                 initial="stacked"
@@ -258,6 +283,7 @@ export function CardStack({
                   type="button"
                   aria-label={`Select ${item.title}`}
                   aria-pressed={activeIndex === index}
+                  tabIndex={isMobile && !isActive ? -1 : undefined}
                   onClick={() => selectCard(index)}
                   onFocus={() => {
                     setActiveIndex(index);
@@ -319,6 +345,7 @@ export function CardStack({
                   <motion.a
                     href={item.href}
                     aria-label={`Learn more about ${item.title}`}
+                    tabIndex={isMobile && !isActive ? -1 : undefined}
                     whileHover={reduceMotion ? undefined : { scale: 1.06 }}
                     whileTap={reduceMotion ? undefined : { scale: 0.94 }}
                     transition={transition}
@@ -330,6 +357,7 @@ export function CardStack({
                   <motion.button
                     type="button"
                     aria-label={`Learn more about ${item.title}`}
+                    tabIndex={isMobile && !isActive ? -1 : undefined}
                     onClick={() => selectCard(index)}
                     whileHover={reduceMotion ? undefined : { scale: 1.06 }}
                     whileTap={reduceMotion ? undefined : { scale: 0.94 }}
@@ -344,6 +372,30 @@ export function CardStack({
           );
         })}
       </div>
+      {isMobile && (
+        <div
+          className="mx-auto mt-3 flex max-w-[360px] justify-center gap-2"
+          role="group"
+          aria-label="Choose an expertise card"
+        >
+          {items.map((item, index) => (
+            <button
+              key={item.title}
+              type="button"
+              aria-label={`Show card ${index + 1}: ${item.title}`}
+              aria-pressed={activeIndex === index}
+              onClick={() => selectCard(index)}
+              className={`min-h-11 min-w-11 rounded-full border px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                activeIndex === index
+                  ? "border-slate-950 bg-slate-950 text-white"
+                  : "border-slate-300 bg-white text-slate-700"
+              }`}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
