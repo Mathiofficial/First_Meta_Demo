@@ -34,7 +34,7 @@ const FLOOR_PLANS: Record<FloorPlanId, FloorPlan> = {
     heading: "A clear view of every space.",
     description:
       "Scroll to raise the walls, bring the rooms to life and explore the completed layout.",
-    viewerPath: "/media/flat-01-3d-viewer.html?embed=1",
+    viewerPath: "/media/flat-01-3d-viewer/?embed=1",
     details: [
       { label: "Built-up area", value: "1,141 sq ft" },
       { label: "Bedrooms", value: "3" },
@@ -53,7 +53,7 @@ const FLOOR_PLANS: Record<FloorPlanId, FloorPlan> = {
     heading: "Flat 02: Premium 1 BHK",
     description:
       "A compact yet premium 1 BHK flat with a grand 16-foot balcony, optimized open concept living, and maximum space utility.",
-    viewerPath: "/media/flat-02-1bhk-3d-viewer.html?embed=1",
+    viewerPath: "/media/flat-02-1bhk-3d-viewer/?embed=1",
     details: [
       { label: "Living", value: `13'3" × 9'1"` },
       { label: "Kitchen", value: `6'6" × 9'1"` },
